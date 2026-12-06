@@ -300,14 +300,6 @@
       "includeInDownloadTotal": true
     },
     {
-      "name": "bounded-queue",
-      "url": "https://github.com/Borewit/bounded-queue",
-      "description": "Coordinate asynchronous producers and consumers.",
-      "group": "utilities",
-      "npmPackage": "bounded-queue",
-      "includeInDownloadTotal": true
-    },
-    {
       "name": "svg-sanitizer",
       "url": "https://github.com/Borewit/svg-sanitizer",
       "description": "Clean SVG files by removing scripts and blocking external resource loading.",
