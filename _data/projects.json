@@ -182,12 +182,6 @@
       "group": "audio"
     },
     {
-      "name": "Lizzy Transcode",
-      "url": "https://github.com/Borewit/lizzy-transcode",
-      "description": "Convert multimedia playlists between formats from the command line.",
-      "group": "audio"
-    },
-    {
       "name": "@tokenizer/range",
       "url": "https://github.com/Borewit/tokenizer-range",
       "description": "Adapt tokenizer reads to HTTP range requests.",
