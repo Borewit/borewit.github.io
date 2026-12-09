@@ -11,11 +11,16 @@ description: I’m Borewit. I build and maintain open-source libraries for audio
   <meta name="description" content="{{ page.description | escape }}">
   <meta name="theme-color" content="#173d46">
   <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Borewit">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ '/' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/stats.css' | relative_url }}">
-  <script type="application/json" id="project-data">{{ site.data.projects.projects | jsonify }}</script>
-  <noscript><style>.oss-stats__status, .oss-stats__breakdown { display: none; }</style></noscript>
-  <script src="{{ '/assets/js/stats.js' | relative_url }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +29,8 @@ description: I’m Borewit. I build and maintain open-source libraries for audio
     <nav aria-label="Main navigation">
       <a href="#impact">Impact</a>
       <a href="#projects">Projects</a>
-      <a href="#support">Sponsor</a>
       <a href="https://github.com/Borewit">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="nav-sponsor" href="#support">Sponsor</a>
     </nav>
   </header>
   <main class="wrapper" id="main">
@@ -36,39 +41,62 @@ description: I’m Borewit. I build and maintain open-source libraries for audio
       <p class="hero-detail">The result is reusable infrastructure: an application can read an album’s tags and cover art, identify a file from its contents, or inspect a remote file without downloading every byte. Developers can build on these libraries instead of implementing the same format details themselves.</p>
       <div class="actions">
         <a class="button" href="https://audio-tag-analyzer.netlify.app/">Try the Audio Tag Analyzer <span aria-hidden="true">↗</span></a>
-        <a href="#support">Support the work <span aria-hidden="true">→</span></a>
+        <a href="#support">Why sponsor this work <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <section class="page-section" id="impact" aria-labelledby="impact-heading">
       <p class="eyebrow">The reach of shared infrastructure</p>
       <h2 id="impact-heading">Open source in use</h2>
-      <section class="oss-stats" aria-label="npm package downloads per month" aria-busy="true">
-        <p class="oss-stats__period" id="stats-period">Last complete calendar month</p>
+      {% assign stats = site.data.stats %}
+      {% assign total = 0 %}
+      {% assign included = 0 %}
+      {% assign missing = 0 %}
+      {% for project in site.data.projects.projects %}
+      {% if project.includeInDownloadTotal and project.npmPackage %}
+      {% assign included = included | plus: 1 %}
+      {% assign downloads = stats.downloads[project.npmPackage] %}
+      {% if downloads == nil %}{% assign missing = missing | plus: 1 %}{% else %}{% assign total = total | plus: downloads %}{% endif %}
+      {% endif %}
+      {% endfor %}
+      <section class="oss-stats" aria-label="npm package downloads per month">
+        <p class="oss-stats__period">{{ stats.month | escape }} · npm downloads per month</p>
         <div class="oss-stats__grid">
           <div class="oss-stats__card oss-stats__card--total">
             <span class="oss-stats__label">Downloads per month across my featured packages</span>
-            <strong class="oss-stats__number" id="stats-total">—</strong>
-            <span class="oss-stats__detail" id="stats-coverage">Fetching package statistics…</span>
+            <strong class="oss-stats__number">{% if missing == 0 %}{% include number.html value=total %}{% else %}—{% endif %}</strong>
+            <span class="oss-stats__detail">{% if missing == 0 %}Across {{ included }} npm packages · {{ stats.month | escape }}{% else %}Statistics pending for {{ missing }} of {{ included }} packages; total withheld{% endif %}</span>
           </div>
           {% for project in site.data.projects.projects %}
           {% if project.feature and project.npmPackage %}
+          {% assign downloads = stats.downloads[project.npmPackage] %}
           <a class="oss-stats__card" href="https://www.npmjs.com/package/{{ project.npmPackage | escape }}">
             <span class="oss-stats__label">{{ project.name | escape }}{% unless project.includeInDownloadTotal %} · shared maintenance{% endunless %}</span>
-            <strong class="oss-stats__number" data-package="{{ project.npmPackage | escape }}">—</strong>
+            <strong class="oss-stats__number">{% if downloads == nil %}—{% else %}{% include number.html value=downloads %}{% endif %}</strong>
             <span class="oss-stats__detail">{{ project.feature.statsDetail | escape }}</span>
           </a>
           {% endif %}
           {% endfor %}
         </div>
-        <p class="oss-stats__status" id="stats-status" role="status">Loading downloads per month from npm…</p>
-        <noscript><p>Enable JavaScript to see npm downloads per month, or explore the packages linked below.</p></noscript>
         <details class="oss-stats__breakdown">
           <summary>Packages included in the monthly total</summary>
-          <ul id="stats-packages"></ul>
+          <ul>
+            {% for project in site.data.projects.projects %}
+            {% if project.includeInDownloadTotal and project.npmPackage %}
+            {% assign downloads = stats.downloads[project.npmPackage] %}
+            <li><a href="https://www.npmjs.com/package/{{ project.npmPackage | escape }}">{{ project.npmPackage | escape }}</a> <span>{% if downloads == nil %}Pending{% else %}{% include number.html value=downloads %}{% endif %}</span></li>
+            {% endif %}
+            {% endfor %}
+          </ul>
         </details>
-        <p class="oss-stats__note">Source: <a href="https://github.com/npm/registry/blob/main/docs/download-counts.md">npm download counts</a>. Totals include dependency and automated downloads, so they do not represent unique people or applications. One installation can download several of these packages.</p>
+        <p class="oss-stats__note">Full calendar month, {{ stats.start }} to {{ stats.end }}. Source: <a href="https://github.com/npm/registry/blob/main/docs/download-counts.md">npm download counts</a>. Totals include dependency and automated downloads, so they do not represent unique people or applications. One installation can download several of these packages.</p>
       </section>
+      <h3 class="track-record__heading">A long-term track record</h3>
+      <ul class="track-record">
+        {% for fact in site.data.sponsorship.trackRecord %}
+        <li><strong>{{ fact.value | escape }}</strong> <span>{{ fact.label | escape }}</span></li>
+        {% endfor %}
+      </ul>
     </section>
 
     <section class="page-section" aria-labelledby="results-heading">
@@ -93,27 +121,55 @@ description: I’m Borewit. I build and maintain open-source libraries for audio
 
     <section class="support page-section" id="support" aria-labelledby="support-heading">
       <div class="support-intro">
-        <p class="eyebrow">Keep the foundations growing</p>
-        <h2 id="support-heading">Help sustain the libraries you build on</h2>
+        <p class="eyebrow">Sponsorship</p>
+        <h2 id="support-heading">Invest in the libraries you build on</h2>
+        <p>If your product reads audio files, identifies file types, or parses binary data, it may already depend on these libraries. Sponsorship keeps that foundation maintained.</p>
+        <p><a href="https://github.com/Borewit/music-metadata/network/dependents">See the projects that depend on music-metadata <span aria-hidden="true">↗</span></a></p>
       </div>
       <div class="support-copy">
-      <p>A useful library needs continued care after its first release: investigating files that expose parsing bugs, adding regression coverage, keeping dependencies and runtime support current, and reviewing fixes and contributions.</p>
-      <p>Sponsorship helps me make time for that work across these shared libraries. A fix in a parser or tokenizer can benefit the applications that depend on it.</p>
-      <p>If your team relies on these projects, sponsoring their maintenance is a practical way to support the foundations of your own software. Individual support is welcome too.</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/sponsors/Borewit">Sponsor me on GitHub <span aria-hidden="true">↗</span></a>
-        <a href="https://www.buymeacoffee.com/borewit">Buy me a coffee</a>
+        <div class="reasons">
+          <div>
+            <h3>One fix, every dependent</h3>
+            <p>A correction in a parser or tokenizer reaches every application built on it. Your sponsorship improves software well beyond your own.</p>
+          </div>
+          <div>
+            <h3>Maintenance is ongoing</h3>
+            <p>Formats evolve and runtimes change. The work is investigating files that expose parsing bugs, adding regression coverage, keeping dependencies current, and reviewing contributions.</p>
+          </div>
+          <div>
+            <h3>Value in return</h3>
+            <p>From $50 a month, your bug reports and feature requests get priority consideration. Primary sponsors are credited in the project they support.</p>
+          </div>
+        </div>
+        <h3 class="tiers-heading">Monthly sponsorship tiers</h3>
+        <ul class="tiers">
+          {% for tier in site.data.sponsorship.tiers %}
+          <li class="tier{% if tier.highlight %} tier--highlight{% endif %}">
+            <a href="{{ site.data.sponsorship.url | escape }}">
+              <span class="tier__price">${{ tier.price }}<small> / month</small></span>
+              <strong class="tier__name">{{ tier.name | escape }}</strong>
+              <span class="tier__benefit">{{ tier.benefit | escape }}</span>
+              {% if tier.highlight %}<span class="tier__badge">{{ tier.highlight | escape }}</span>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <div class="actions">
+          <a class="button" href="{{ site.data.sponsorship.url | escape }}">Sponsor me on GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.buymeacoffee.com/borewit">One-time support via Buy me a coffee</a>
+        </div>
+        <p class="support-note">Bug reports, reproducible sample files, documentation improvements, and pull requests also help these projects move forward. Thank you to everyone who contributes.</p>
+        <section class="sponsor-credit" aria-labelledby="sponsors-heading">
+          <h3 id="sponsors-heading">Sponsors</h3>
+          <p class="sponsor-credit__attribution">
+            <span>Code reviews powered by</span>
+            <a class="sponsor-credit__logo" href="https://coderabbit.link/borewit">
+              <img src="{{ '/assets/images/sponsors/coderabbit.svg' | relative_url }}" alt="CodeRabbit" width="240" height="36" loading="lazy" decoding="async">
+            </a>
+          </p>
+        </section>
       </div>
-      <p>Bug reports, reproducible sample files, documentation improvements, and pull requests also help these projects move forward. Thank you to everyone who contributes.</p>
-      <section class="sponsor-credit" aria-labelledby="sponsors-heading">
-        <h3 id="sponsors-heading">Sponsors</h3>
-        <p class="sponsor-credit__attribution">
-          <span>Code reviews powered by</span>
-          <a class="sponsor-credit__logo" href="https://coderabbit.link/borewit">
-            <img src="{{ '/assets/images/sponsors/coderabbit.svg' | relative_url }}" alt="CodeRabbit" width="240" height="36" loading="lazy" decoding="async">
-          </a>
-        </p>
-      </section>
+    </section>
       </div>
     </section>
 
@@ -129,7 +185,7 @@ description: I’m Borewit. I build and maintain open-source libraries for audio
           {% if project.group == group.id %}
           <div>
             <dt><a href="{{ project.url | escape }}">{{ project.name | escape }}</a></dt>
-            <dd>{{ project.description | escape }}</dd>
+            <dd>{{ project.summary | default: project.description | escape }}</dd>
           </div>
           {% endif %}
           {% endfor %}

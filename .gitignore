@@ -1,2 +1,4 @@
 #IntelliJ IDEA
 *.iml
+_site/
+.jekyll-cache/

@@ -1,0 +1,49 @@
+{
+  "url": "https://github.com/sponsors/Borewit",
+  "trackRecord": [
+    {
+      "value": "Since 2016",
+      "label": "maintaining music-metadata"
+    },
+    {
+      "value": "300+",
+      "label": "music-metadata releases"
+    },
+    {
+      "value": "440+",
+      "label": "music-metadata issues closed"
+    },
+    {
+      "value": "2,000+",
+      "label": "merged pull requests on GitHub"
+    }
+  ],
+  "tiers": [
+    {
+      "price": 10,
+      "name": "Appreciation Supporter",
+      "benefit": "Show your appreciation for the work."
+    },
+    {
+      "price": 25,
+      "name": "Sustaining Sponsor",
+      "benefit": "Help cover hosting, tooling, and time."
+    },
+    {
+      "price": 50,
+      "name": "Featured Sponsor",
+      "benefit": "Your bug reports and feature requests can get priority consideration in my backlog, where appropriate."
+    },
+    {
+      "price": 75,
+      "name": "Primary sponsor: musicbrainz-api",
+      "benefit": "Your name or logo listed in the musicbrainz-api project."
+    },
+    {
+      "price": 150,
+      "name": "Primary sponsor: music-metadata",
+      "benefit": "Your name or logo listed in the music-metadata project.",
+      "highlight": "For teams"
+    }
+  ]
+}

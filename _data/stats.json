@@ -1,0 +1,31 @@
+{
+  "start": "2026-11-01",
+  "end": "2026-11-30",
+  "month": "November 2026",
+  "updated": "2026-12-08T22:57:18.379Z",
+  "downloads": {
+    "@borewit/async-queue": 755,
+    "@borewit/text-codec": 178237143,
+    "@file-type/av": 24555,
+    "@file-type/cfbf": 104037,
+    "@file-type/pdf": 184247,
+    "@file-type/xml": 1023607,
+    "@music-metadata/icy": 306,
+    "@tokenizer/http": 3631,
+    "@tokenizer/inflate": 192602210,
+    "@tokenizer/range": 208669,
+    "@tokenizer/s3": 57174,
+    "@tokenizer/token": 198101778,
+    "file-type": 339211270,
+    "load-esm": 84837609,
+    "music-metadata": 11777909,
+    "musicbrainz-api": 25171,
+    "node-readable-to-web-readable-stream": 11528143,
+    "rate-limit-threshold": 24612,
+    "read-next-line": 182509,
+    "readable-web-to-node-stream": 30495500,
+    "strtok3": 220506589,
+    "token-types": 213719766,
+    "win-guid": 10552315
+  }
+}

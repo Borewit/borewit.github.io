@@ -66,11 +66,14 @@
 .oss-stats__card--total .oss-stats__detail {
   color: #d2e9e7;
 }
-.oss-stats .oss-stats__status,
+
 .oss-stats .oss-stats__note {
   margin: 1rem 0;
   color: var(--stats-muted);
   font-size: .85rem;
+}
+.oss-stats__breakdown {
+  margin-top: 1.25rem;
 }
 .oss-stats__breakdown summary {
   cursor: pointer;

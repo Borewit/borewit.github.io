@@ -28,6 +28,7 @@
       "group": "audio",
       "npmPackage": "music-metadata",
       "description": "reads and writes audio metadata in Node.js and browsers. It extracts tags, cover art, duration, and technical audio information from a wide range of formats, with file and stream support for reading. Edit tags and cover art in FLAC, Ogg Vorbis/Opus, MP3, ADTS AAC, WAV, and MP4/M4A/M4B files without re-encoding audio.",
+      "summary": "Read and write audio tags, cover art, and technical details in Node.js and browsers.",
       "feature": {
         "heading": "Read and write audio metadata across formats and environments",
         "outcome": "Choose an audio file in the Audio Tag Analyzer to inspect its metadata and artwork directly in your browser. Your file stays on your device.",
@@ -59,6 +60,7 @@
       "group": "binary",
       "npmPackage": "strtok3",
       "description": "provides a shared way to read binary data. With @tokenizer/http and @tokenizer/s3, parsers can read selected portions of remote files using range requests.",
+      "summary": "Read binary data from files, streams, and remote sources through one tokenizer interface.",
       "feature": {
         "heading": "Read the parts of a remote file that matter",
         "outcome": "Metadata parsing and file detection can skip data they do not need to read. When the source supports range requests, this can reduce data transfer compared with downloading the entire file.",
@@ -82,6 +84,7 @@
       "group": "upstream",
       "npmPackage": "file-type",
       "description": "identifies file formats from their contents. I help maintain this library, which uses the same tokenizer infrastructure and connects this work to applications beyond audio.",
+      "summary": "Detect file formats from their contents. I help maintain this library.",
       "feature": {
         "heading": "Improve file detection in the wider ecosystem",
         "outcome": "My file-type extensions add detection for audio and video, compound documents, PDF-based formats, and XML-based formats. I also contribute to is-svg.",

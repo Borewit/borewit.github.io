@@ -1,3 +1,7 @@
 # _config.yml
 
 title: "Borewit"
+url: "https://borewit.github.io"
+exclude:
+  - scripts
+  - test
