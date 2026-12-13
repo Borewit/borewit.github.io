@@ -301,6 +301,12 @@
       "url": "https://github.com/Borewit/svg-sanitizer",
       "description": "Clean SVG files by removing scripts and blocking external resource loading.",
       "group": "utilities"
+    },
+    {
+      "name": "npm-trusted-publish",
+      "url": "https://github.com/Borewit/npm-trusted-publish",
+      "description": "Release npm packages from GitHub Actions with trusted publishing, directly or staged for approval.",
+      "group": "utilities"
     }
   ]
 }
